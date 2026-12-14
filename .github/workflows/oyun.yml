@@ -1,0 +1,21 @@
+name: Demir Arena APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q -o "DemirArena (1).zip"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Oyun APK derle
+        working-directory: DemirArena
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DemirArena-APK
+          path: DemirArena/app/build/outputs/apk/debug/*.apk
